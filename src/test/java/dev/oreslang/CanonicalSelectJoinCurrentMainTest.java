@@ -234,3 +234,4 @@ final class CanonicalSelectJoinCurrentMainTest {
                 """));
     }
 }
+// CI baseline

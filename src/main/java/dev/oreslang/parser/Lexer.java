@@ -525,3 +525,4 @@ public final class Lexer {
         return new IllegalArgumentException("Oreslang lexer error at " + line + ":" + errorColumn + ": " + message);
     }
 }
+// CI baseline

@@ -36,3 +36,4 @@ public record Token(Type type, String lexeme, int line, int column, char stringQ
     }
 }
 
+// CI baseline
