@@ -316,3 +316,4 @@ public static class OresGeneratorV1Compiler
         }
     }
 }
+

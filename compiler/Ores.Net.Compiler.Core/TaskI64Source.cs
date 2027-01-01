@@ -325,3 +325,4 @@ public static class TaskI64Source
     private static bool IdentifierStart(char c) => char.IsAsciiLetter(c) || c == '_';
     private static bool IdentifierPart(char c) => char.IsAsciiLetterOrDigit(c) || c == '_';
 }
+

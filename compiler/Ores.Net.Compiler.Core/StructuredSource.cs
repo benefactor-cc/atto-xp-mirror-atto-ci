@@ -5200,3 +5200,4 @@ public static partial class OresStructuredParser
         c is (>= 'a' and <= 'z') or (>= 'A' and <= 'Z');
     private static bool Digit(char c) => c is >= '0' and <= '9';
 }
+

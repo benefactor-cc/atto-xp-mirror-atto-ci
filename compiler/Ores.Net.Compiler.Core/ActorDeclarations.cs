@@ -452,3 +452,4 @@ public static partial class OresActorDeclarationParser
         }
     }
 }
+

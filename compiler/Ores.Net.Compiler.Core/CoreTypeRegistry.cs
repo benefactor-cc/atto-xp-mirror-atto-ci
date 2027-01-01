@@ -252,3 +252,4 @@ public static class CoreTypeRegistry
         return info;
     }
 }
+
