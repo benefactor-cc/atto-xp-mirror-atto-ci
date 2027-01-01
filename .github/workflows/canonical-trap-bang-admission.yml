@@ -42,3 +42,4 @@ jobs:
           test -z "$(git status --porcelain --untracked-files=all)"
           git log -1 --format='EXECUTED_SOURCE_HEAD_TREE %H %T'
           echo 'CANONICAL_TRAP_BANG_ADMISSION_EXECUTED canonical_Result=IMPLEMENTED'
+# CI baseline

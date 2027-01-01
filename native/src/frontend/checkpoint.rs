@@ -148,3 +148,4 @@ invalid:
         .map_err(|e| e.to_string())?;
     module.finish().emit().map_err(|e| e.to_string())
 }
+// CI baseline
