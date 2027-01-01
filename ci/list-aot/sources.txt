@@ -67,6 +67,7 @@ types/NumericValueEquality.java
 types/NumericValueOrdering.java
 types/OwnershipChecker.java
 types/OwnershipDiagnosticCode.java
+types/PrimitiveSpelling.java
 types/ReceiverNamespaceGate.java
 types/ReturnCleanupChecker.java
 types/RuntimeParkingLoanGraph.java
