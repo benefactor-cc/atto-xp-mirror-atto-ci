@@ -1,0 +1,8 @@
+// int, i64 and int64 are one type: parameters, results and locals mix freely.
+fnc add(i64 a, int64 b): int { return a + b; }
+pub fnc main(): int {
+  val int x = 40;
+  val int64 y = add(x, 2);
+  val i64 z = y;
+  return z;
+}

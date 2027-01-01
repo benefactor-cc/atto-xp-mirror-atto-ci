@@ -1,0 +1,3 @@
+// Refused: / on i64 and int64 gives a double, as on int.
+fnc half(i64 a, int64 b): int { return a / b; }
+pub fnc main(): int { return half(84, 2); }

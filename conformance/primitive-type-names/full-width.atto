@@ -1,0 +1,7 @@
+// No spelling narrows: 9223372036854775807 survives all three.
+fnc through(int64 v): i64 { return v; }
+pub fnc main(): int {
+  val i64 big = through(9223372036854775807);
+  if big == 9223372036854775807 then return 42; fi
+  return 1;
+}

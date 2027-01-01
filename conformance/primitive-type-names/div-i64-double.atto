@@ -1,0 +1,6 @@
+// 7 / 2 is 3.5, not 3.
+fnc half(i64 a, int64 b): double { return a / b; }
+pub fnc main(): int {
+  if half(7, 2) > 3.25 then return 42; fi
+  return 1;
+}

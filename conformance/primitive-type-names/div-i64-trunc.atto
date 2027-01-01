@@ -1,0 +1,3 @@
+// Accepted twin of div-i64-to-int: the named whole-number division gives an int.
+fnc half(i64 a, int64 b): int { return Integer.div_trunc(a, b); }
+pub fnc main(): int { return half(84, 2); }

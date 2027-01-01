@@ -1,0 +1,3 @@
+// Refused: a primitive name cannot be declared by a program.
+type int64 = bool;
+pub fnc main(): int { return 42; }

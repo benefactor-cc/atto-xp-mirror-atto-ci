@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "tool": "tools/run-primitive-type-names.mjs",
+  "runs": [
+    {
+      "backend": "atto-source.llvm",
+      "commit": "c692a36c4269482dcf083cbfcc22329e697613be",
+      "cases_sha256": "7da8c8c3fae2f7b06237454f4feee727c583120c9341012226f3887b18c638f3",
+      "results": {
+        "mixed-params": {
+          "status": "PASS"
+        },
+        "mixed-spellings": {
+          "status": "PASS"
+        },
+        "generic-identity": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "native scalar do match supports literal patterns or '_' at byte 177 [file: generic-identity.atto]"
+        },
+        "full-width": {
+          "status": "PASS"
+        },
+        "boolean-alias": {
+          "status": "PASS"
+        },
+        "div-i64-double": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "native floating-point/decimal literal unsupported until typed LLVM f32/f64 and exact decimal lowering (at byte 115) [file: div-i64-double.atto]"
+        },
+        "overload-distinct": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "function 'pick' already has arity 1; parameter and return types do not select overloads at byte 104 [file: overload-distinct.atto]"
+        },
+        "overload-duplicate": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "function 'pick' already has arity 1; parameter and return types do not select overloads at byte 111 [file: overload-duplicate.atto]"
+        },
+        "div-i64-trunc": {
+          "status": "PASS"
+        },
+        "div-i64-to-int": {
+          "status": "PASS",
+          "diagnostic": "E_INT_DIVISION: '/' on two integers gives a double, which this compiler does not support yet; whole-number division is Integer.div_trunc(a, b) at byte 102 [file: div-i64-to-int.atto]"
+        },
+        "unshadowed-name": {
+          "status": "PASS"
+        },
+        "shadowed-name": {
+          "status": "PASS",
+          "diagnostic": "E_TYPE_ALIAS_SHADOWED: int64 is a primitive type name and cannot be declared (at byte 67) [file: shadowed-name.atto]"
+        }
+      }
+    },
+    {
+      "backend": "atto-source.cranelift",
+      "commit": "ef3309a222be9243f96ede1f55cad159ce2955b4",
+      "cases_sha256": "7da8c8c3fae2f7b06237454f4feee727c583120c9341012226f3887b18c638f3",
+      "results": {
+        "mixed-params": {
+          "status": "PASS"
+        },
+        "mixed-spellings": {
+          "status": "PASS"
+        },
+        "generic-identity": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "typed Option/Result/trap is unsupported by the Cranelift scalar backend; requires verified tagged sum and guest control lowering"
+        },
+        "full-width": {
+          "status": "PASS"
+        },
+        "boolean-alias": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_UNIT_NAME: unknown annotation"
+        },
+        "div-i64-double": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_UNIT_NAME: unknown annotation"
+        },
+        "overload-distinct": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_LINK_DUP_FUNCTION"
+        },
+        "overload-duplicate": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_LINK_DUP_FUNCTION"
+        },
+        "div-i64-trunc": {
+          "status": "PASS"
+        },
+        "div-i64-to-int": {
+          "status": "PASS",
+          "diagnostic": "E_INT_DIVISION: '/' on two integers gives a double, which this compiler does not support yet; use Integer.div_trunc(a, b) for whole-number division (stage-0: E_INT_DIVISION: '/' on two integers gives a double, which this compiler does not support yet; use Integer.div_trunc(a, b) for whole-number div"
+        },
+        "unshadowed-name": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "unexpected token at byte 51"
+        },
+        "shadowed-name": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_REFINEMENT_DUPLICATE: reserved carrier"
+        }
+      }
+    },
+    {
+      "backend": "atto-source.forge",
+      "commit": "9f8198a26e8ff2a31967c7ef7b12578e5683a5e2",
+      "cases_sha256": "7da8c8c3fae2f7b06237454f4feee727c583120c9341012226f3887b18c638f3",
+      "results": {
+        "mixed-params": {
+          "status": "PASS"
+        },
+        "mixed-spellings": {
+          "status": "PASS"
+        },
+        "generic-identity": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_PARSE_SYNTAX byte=85"
+        },
+        "full-width": {
+          "status": "PASS"
+        },
+        "boolean-alias": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_PARSE_SYNTAX byte=37"
+        },
+        "div-i64-double": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_PARSE_SYNTAX byte=57"
+        },
+        "overload-distinct": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_PARSE_SYNTAX byte=108"
+        },
+        "overload-duplicate": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_PARSE_SYNTAX byte=115"
+        },
+        "div-i64-trunc": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_PARSE_SYNTAX byte=121"
+        },
+        "div-i64-to-int": {
+          "status": "FAIL",
+          "value": 42
+        },
+        "unshadowed-name": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_PARSE_SYNTAX byte=47"
+        },
+        "shadowed-name": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_REFINEMENT_DUPLICATE byte=67"
+        }
+      }
+    },
+    {
+      "backend": "atto-source.net",
+      "commit": "e3ff1d153e08482440d8095fa5117d72b26a2ad4",
+      "cases_sha256": "7da8c8c3fae2f7b06237454f4feee727c583120c9341012226f3887b18c638f3",
+      "results": {
+        "mixed-params": {
+          "status": "PASS"
+        },
+        "mixed-spellings": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_NAME: expected snake_case identifier, got int"
+        },
+        "generic-identity": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_UNSUPPORTED_RESULT_EFFECTS: Result/Option, postfix ?, trap and source Error handling require typed CIL lowering (E_RETURN_TYPE: expected int or float return type)"
+        },
+        "full-width": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_NAME: expected snake_case identifier, got int"
+        },
+        "boolean-alias": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_PARSE: expected int; got boolean"
+        },
+        "div-i64-double": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_RETURN_TYPE: expected int or float return type"
+        },
+        "overload-distinct": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_PARSE: expected int; got bool"
+        },
+        "overload-duplicate": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_DUP_FUNCTION: pick"
+        },
+        "div-i64-trunc": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_I64_DIVISION_UNVERIFIED: nonliteral divisor requires typed guest division errors"
+        },
+        "div-i64-to-int": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_INT_DIVISION: '/' on two ints gives a double, which is supported only as the returned value of a float function; use Integer.div_trunc(a, b) for whole-number division"
+        },
+        "unshadowed-name": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_PARSE: expected fnc; got type"
+        },
+        "shadowed-name": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "E_PARSE: expected fnc; got type"
+        }
+      }
+    },
+    {
+      "backend": "atto-source.java",
+      "commit": "fb194aad5ea5248cbef2c3802e24053c62c7dd52",
+      "cases_sha256": "7da8c8c3fae2f7b06237454f4feee727c583120c9341012226f3887b18c638f3",
+      "results": {
+        "mixed-params": {
+          "status": "PASS"
+        },
+        "mixed-spellings": {
+          "status": "PASS"
+        },
+        "generic-identity": {
+          "status": "PASS"
+        },
+        "full-width": {
+          "status": "PASS"
+        },
+        "boolean-alias": {
+          "status": "PASS"
+        },
+        "div-i64-double": {
+          "status": "PASS"
+        },
+        "overload-distinct": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "Atto ownership error: E_DUPLICATE: duplicate function/routine overload __root__.pick with arity 1"
+        },
+        "overload-duplicate": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "Atto ownership error: E_DUPLICATE: duplicate function/routine overload __root__.pick with arity 1"
+        },
+        "div-i64-trunc": {
+          "status": "PASS"
+        },
+        "div-i64-to-int": {
+          "status": "PASS",
+          "diagnostic": "source unit 'div-i64-to-int.atto': [module: __root__] return value has type FLOAT but expected INT"
+        },
+        "unshadowed-name": {
+          "status": "PASS"
+        },
+        "shadowed-name": {
+          "status": "PASS",
+          "diagnostic": "source unit 'shadowed-name.atto': [module: __root__] E_PRELUDE_SPOOF: compiler-owned prelude identity 'int' cannot be declared as type alias"
+        }
+      }
+    },
+    {
+      "backend": "atto-source.graal",
+      "commit": "ed4301d3ca2b7b57029a283912b10ecee500f332",
+      "cases_sha256": "7da8c8c3fae2f7b06237454f4feee727c583120c9341012226f3887b18c638f3",
+      "results": {
+        "mixed-params": {
+          "status": "PASS"
+        },
+        "mixed-spellings": {
+          "status": "PASS"
+        },
+        "generic-identity": {
+          "status": "PASS"
+        },
+        "full-width": {
+          "status": "PASS"
+        },
+        "boolean-alias": {
+          "status": "PASS"
+        },
+        "div-i64-double": {
+          "status": "PASS"
+        },
+        "overload-distinct": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "Atto ownership error: E_DUPLICATE: duplicate function/routine overload __root__.pick with arity 1"
+        },
+        "overload-duplicate": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "Atto ownership error: E_DUPLICATE: duplicate function/routine overload __root__.pick with arity 1"
+        },
+        "div-i64-trunc": {
+          "status": "PASS"
+        },
+        "div-i64-to-int": {
+          "status": "PASS",
+          "diagnostic": "source unit 'div-i64-to-int.atto': [module: __root__] return value has type FLOAT but expected INT"
+        },
+        "unshadowed-name": {
+          "status": "PASS"
+        },
+        "shadowed-name": {
+          "status": "PASS",
+          "diagnostic": "source unit 'shadowed-name.atto': [module: __root__] E_PRELUDE_SPOOF: compiler-owned prelude identity 'int' cannot be declared as type alias"
+        }
+      }
+    },
+    {
+      "backend": "atto-source.rs",
+      "commit": "67074aaa05ef5e8924e074c1ad4af16269f7db8c",
+      "cases_sha256": "7da8c8c3fae2f7b06237454f4feee727c583120c9341012226f3887b18c638f3",
+      "results": {
+        "mixed-params": {
+          "status": "PASS"
+        },
+        "mixed-spellings": {
+          "status": "PASS"
+        },
+        "generic-identity": {
+          "status": "PASS"
+        },
+        "full-width": {
+          "status": "PASS"
+        },
+        "boolean-alias": {
+          "status": "PASS"
+        },
+        "div-i64-double": {
+          "status": "UNSUPPORTED",
+          "diagnostic": "div-i64-double.atto: 2:27: E_UNKNOWN_TYPE: unknown type 'double'"
+        },
+        "overload-distinct": {
+          "status": "PASS"
+        },
+        "overload-duplicate": {
+          "status": "PASS",
+          "diagnostic": "overload-duplicate.atto: 3:5: E_DUPLICATE: function 'pick' has duplicate or unsupported typed overload"
+        },
+        "div-i64-trunc": {
+          "status": "PASS"
+        },
+        "div-i64-to-int": {
+          "status": "PASS",
+          "diagnostic": "div-i64-to-int.atto: 2:42: E_TYPE: return value has type float but expected int"
+        },
+        "unshadowed-name": {
+          "status": "PASS"
+        },
+        "shadowed-name": {
+          "status": "PASS",
+          "diagnostic": "shadowed-name.atto: 2:1: E_PATTERN_NAME: duplicate or reserved scalar pattern type alias"
+        }
+      }
+    }
+  ]
+}

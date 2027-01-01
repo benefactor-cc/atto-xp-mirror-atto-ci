@@ -1,0 +1,10 @@
+// Option<i64>, Option<int64> and Option<int> are one type.
+fnc wrap(int64 v): Option<i64> { return Some(v); }
+fnc open(Option<int> x): int64 {
+  do match x over
+    on Some(v) -> { return v; }
+    on None -> { return 1; }
+  end
+  return 2;
+}
+pub fnc main(): int { return open(wrap(42)); }

@@ -16,7 +16,8 @@ The frontend MUST select the effective prelude **before** resolving user type re
 
 ## Import-free primitive spellings
 
-**Status: DRAFT / NOT_EXECUTED.** Target for review; no backend is claimed to accept these spellings.
+**Status: DRAFT.** Target for review. Some compilers run part of it; the
+[guest results](../conformance/primitive-type-names-results.json) list which cases each one passes.
 
 A supported primitive resolves in every file, including files with no imports.
 The spellings in each row denote the same type wherever a type may appear:

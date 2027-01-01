@@ -6,6 +6,11 @@ on:
       - 'language/primitive-type-naming-v1.md'
       - 'reference-checks/primitive-type-naming-v1.mjs'
       - 'tests/primitive-type-naming-v1.test.mjs'
+      - 'conformance/primitive-type-names/**'
+      - 'conformance/primitive-type-names-results.json'
+      - 'tools/primitive-type-names-cases.mjs'
+      - 'tools/run-primitive-type-names.mjs'
+      - 'tests/primitive-type-names-guest.test.mjs'
       - '.github/workflows/primitive-type-naming-v1.yml'
   push:
     branches: [main]
@@ -14,6 +19,11 @@ on:
       - 'language/primitive-type-naming-v1.md'
       - 'reference-checks/primitive-type-naming-v1.mjs'
       - 'tests/primitive-type-naming-v1.test.mjs'
+      - 'conformance/primitive-type-names/**'
+      - 'conformance/primitive-type-names-results.json'
+      - 'tools/primitive-type-names-cases.mjs'
+      - 'tools/run-primitive-type-names.mjs'
+      - 'tests/primitive-type-names-guest.test.mjs'
       - '.github/workflows/primitive-type-naming-v1.yml'
 permissions:
   contents: read
@@ -33,4 +43,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/primitive-type-naming-v1.test.mjs
+      - run: node --test tests/primitive-type-naming-v1.test.mjs tests/primitive-type-names-guest.test.mjs

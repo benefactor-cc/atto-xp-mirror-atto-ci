@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "contract": "primitive-type-names-v1",
+  "source": "decisions/2026-12-31-int-is-i64.md",
+  "note": "main returns 42 in every accepted case. A refused case counts only when its accepted twin runs on the same compiler.",
+  "cases": {
+    "mixed-params": {"expect": 42},
+    "mixed-spellings": {"expect": 42},
+    "generic-identity": {"expect": 42},
+    "full-width": {"expect": 42},
+    "boolean-alias": {"expect": 42},
+    "div-i64-double": {"expect": 42},
+    "overload-distinct": {"expect": 42},
+    "overload-duplicate": {"refused": true, "twin": "overload-distinct"},
+    "div-i64-trunc": {"expect": 42},
+    "div-i64-to-int": {"refused": true, "twin": "div-i64-trunc"},
+    "unshadowed-name": {"expect": 42},
+    "shadowed-name": {"refused": true, "twin": "unshadowed-name"}
+  }
+}

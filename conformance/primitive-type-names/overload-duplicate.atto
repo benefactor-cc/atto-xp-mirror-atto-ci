@@ -1,0 +1,4 @@
+// Refused: two overloads that differ only in the spelling are duplicates.
+fnc pick(int a): int { return 42; }
+fnc pick(i64 a): int { return 1; }
+pub fnc main(): int { return pick(7); }

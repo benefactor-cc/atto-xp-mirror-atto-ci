@@ -1,0 +1,7 @@
+// A parameter of any spelling accepts a value of any other.
+fnc add(i64 a, int64 b): int {
+  return a + b;
+}
+pub fnc main(): int {
+  return add(40, 2);
+}

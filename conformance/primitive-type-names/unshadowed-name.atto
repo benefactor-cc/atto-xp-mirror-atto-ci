@@ -1,0 +1,3 @@
+// Accepted twin of shadowed-name.
+type Flag = bool;
+pub fnc main(): int { return 42; }

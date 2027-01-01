@@ -1,0 +1,7 @@
+// boolean is bool.
+fnc pick(boolean b): bool { return b; }
+pub fnc main(): int {
+  val bool yes = pick(true);
+  if yes then return 42; fi
+  return 1;
+}

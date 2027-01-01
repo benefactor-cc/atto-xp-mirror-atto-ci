@@ -1,0 +1,4 @@
+// Accepted twin of overload-duplicate: int and bool are two types.
+fnc pick(int a): int { return 42; }
+fnc pick(bool a): int { return 1; }
+pub fnc main(): int { return pick(7); }
