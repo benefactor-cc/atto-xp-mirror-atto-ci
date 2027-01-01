@@ -15,3 +15,9 @@ Prior candidate cf23034ea0187f466db3749585e30f159d7c9b72 passed guarded stack fl
 Previous compiler blob: 504c6fefe10c3ebdacaceeaccfc69f68cdb733d8. Current: a2d762aa80d8b37be2ffe9055c493bd89168f5f9.
 
 The whole diff is four lines, all in the parser: one include, the primitive spelling lookup where `next()` stores a token, a reserved-name check in `identifier()`, and an explicit `std::size_t` cast in the conditional-callee check that clang's `-Wsign-conversion -Werror` requires. The frame emitter, outgoing allocation and release, binding span, slot offsets, tail emitter, guarded builder and public API, and the constants listed above, are unchanged. No model or expected result changes.
+
+## Renewal 2026-12-31: file-local modules (#1387)
+
+Previous compiler blob: a2d762aa80d8b37be2ffe9055c493bd89168f5f9. Current: f7126e8390f5732f1cd9881ae55f57df92882002.
+
+The whole diff is nine added lines and one changed line, all in the parser: an include of `compiler/module_names.hpp`, a member holding the name edits that `module_names::flatten` computes from the source, its initialization in the `Parser` constructor, and a lookup in `next()` that substitutes or skips a token at an edited position. The frame emitter, outgoing allocation and release, binding span, slot offsets, tail emitter, guarded builder and public API, and the constants listed above, are unchanged. No model or expected result changes. This audit covers the frame budget claim only; it does not review module name resolution itself.
